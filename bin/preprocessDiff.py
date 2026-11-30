@@ -295,7 +295,7 @@ def ppAESSdrfFile(expID, objectKey):
                 and _experiment_key = %s and name = '%s' 
             ''' % (objectKey, sourceSample), 'auto')
         if len(ignoreResults) > 0:
-            #print('skipping: sample is J:DO or Relevance != Yes')
+            print('skipping: sample is J:DO or Relevance != Yes')
             continue
 
         if sourceSample not in rawSampleRunList:
