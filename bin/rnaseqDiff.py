@@ -582,7 +582,7 @@ def processCombined():
         # set for fpSeq
         fpSeqValues = {}
 
-        # ENSMUSG00000000001      9199    Gnai3   116     96      184     41      119     141
+        # foreach marker & its samples
         for line in fpRawCounts.readlines():
 
             tokens = str.split(line[:-1], '\t')

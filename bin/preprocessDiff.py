@@ -256,10 +256,10 @@ def ppAESSdrfFile(expID, objectKey):
         elif str.find(colName, 'ENA_RUN') != -1:
             enaRunIDX = idx
     if sourceSampleIDX == None and enaSampleIDX == None:
-        print('skipping: missing Source Name/ENA_SAMPLE column: %s' % (expID))
+        print('skipping: Experiments with no sample column in the sdrf file i.e. no 'Source Name' or 'ENA_SAMPLE' column: %s' % (expID))
         return 1
     if enaRunIDX == None:
-        print('skipping: missing ENA_RUN column: %s' % (expID))
+        print('skipping: Experiments with no run column in the sdrf file i.e. no ENA_RUN column: %s' % (expID))
         return 1
 
     # iterate thru the fpAes input file
@@ -599,19 +599,22 @@ def process():
         # process the eae/configuration file for this expID
         rc = ppEAEConfigurationFile(expID)
         if rc != 0:
-            print('processing EAE configuration file returned rc %s, skipping file for %s' % (rc, expID))
+            #print('processing EAE configuration file returned rc %s, skipping file for %s' % (rc, expID))
+            print('Input Experiment ID does not produce an EA configuration file: %s, %s' % (rc, expID))
             continue
 
         # process the aes/sdrf file for this expID
         rc = ppAESSdrfFile(expID, objectKey)
         if rc != 0:
-            print('processing AES sdrf file returned rc %s, skipping file for %s' % (rc, expID))
+            #print('processing AES sdrf file returned rc %s, skipping file for %s' % (rc, expID))
+            print('Input Experiment ID does not produce a ArrayExpress sdrf (AES) file: %s, %s' % (rc, expID))
             continue
 
         # process the eae/rawcounts file for this expID
         rc = ppEAERawCountsFile(expID)
         if rc != 0:
-            print('processing EAE rawcounts file returned rc %s, skipping file for %s' % (rc, expID))
+            #print('processing EAE rawcounts file returned rc %s, skipping file for %s' % (rc, expID))
+            print('Input Experiment ID does not produce an EA raw_counts file: %s, %s' % (rc, expID))
             continue
 
     return 0

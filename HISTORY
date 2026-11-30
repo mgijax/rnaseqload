@@ -2,8 +2,11 @@ TAG: rnaseqload-6-0-29-?
 DATE: 09/22/2026
 STAFF: lec
 wts2-1886/Differential RNA-Seq Load
-        modified:   excludedGenesDiff.sh
+        new file:   excludedGenesDiff.sh
+	new file:   quantileNormalize.py
         modified:   preprocessDiff.py
+        modified:   rnaseqDiff.py
+        modified:   run_rnaseqDiff.sh
 
 TAG: rnaseqload-6-0-29-4
 TAG: rnaseqload-6-0-29-3
