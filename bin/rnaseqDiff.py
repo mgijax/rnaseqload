@@ -365,9 +365,7 @@ def calcTPMAveSD(expID, ensemblTPM):
     for key in keyList:
         eID, sampleId, sampleKey = str.split(key, '|')
         aveAveSdAllGenes = calcAve(sampleAveSDDict[key], 4)
-        print(key, aveAveSdAllGenes)
-        #print(key, sampleAveSDDict[key], aveAveSdAllGenes)
-
+        #print(key, aveAveSdAllGenes)
         # if average of the average SD across genes in > stdDevCutoff (config)
         # report it and remove all genes for that sample from the aveTPMDict
         if aveAveSdAllGenes > stdDevCutoff:
@@ -506,8 +504,8 @@ def processCombined():
     #
     #results = db.sql(''' select expID from experiments ''', 'auto')
     #results = db.sql(''' select expID from experiments where expID = 'E-GEOD-21860' ''', 'auto')
-    #results = db.sql(''' select expID from experiments where expID = 'E-MTAB-6547' ''', 'auto')
-    results = db.sql(''' select expID from experiments where expID = 'E-GEOD-72491' ''', 'auto')
+    results = db.sql(''' select expID from experiments where expID = 'E-MTAB-6547' ''', 'auto')
+    #results = db.sql(''' select expID from experiments where expID = 'E-GEOD-72491' ''', 'auto')
     #results = db.sql(''' select expID from experiments where expID in('E-MTAB-698','E-MTAB-6547') ''', 'auto')
     for r in results:
 
@@ -620,65 +618,69 @@ def processCombined():
                     ensemblTPM[markerKey][sampleId] = []
                 ensemblTPM[markerKey][sampleId].append(tpm)
 
-            print('\nensemblTPM')
-            print(ensemblId, markerKey, ensemblTPM[markerKey])
-            print(sampleKeyByRun)
+            #print('\nensemblTPM')
+            #print(ensemblId, markerKey, ensemblTPM[markerKey])
+            #print(sampleKeyByRun)
 
-        # process each marker/sample
+        fpRawCounts.close()
+        # finished processed experiment raw counts
+
+        # process calcTPMAveSD() for experiment
         aveTPMDict = calcTPMAveSD(expID, ensemblTPM)
 
-        # process QN
-        #qnInput = pd.DataFrame(aveTPMDict)
-        #qnOutput = quantileNormalize.qn(qnInput, list(aveTPMDict.keys()))
-        #qnOutputDict = qnOutput.to_dict()
+        # process QN for experiment
+        qnInput = pd.DataFrame(aveTPMDict)
+        qnOutput = quantileNormalize.qn(qnInput, list(aveTPMDict.keys()))
+        qnOutputDict = qnOutput.to_dict()
 
-        # for each sample in this row
-        #for s in ensemblTPM[ensemblId]:
-        #    sampleKey = sampleKeyByRun[s]
-        #    if sampleKey not in aveTPMDict:
-        #           #print('skipping: sampleKey was deleted in calcTPMAveSD step: ', s)
-        #           continue
+        # for each gene in this experiment
+        print('\nfor marker in ensemblTPM')
+        for markerKey in ensemblTPM:
+            # for each sample
+            for s in ensemblTPM[markerKey]:
+                sampleKey = sampleKeyByRun[s]
+                if sampleKey not in aveTPMDict:
+                   #print('skipping: sampleKey was deleted in calcTPMAveSD step: ', s)
+                   continue
+                rnaSeqSetKey = infoBySample[s][0]['_rnaseqset_key']
+                aveTpm = round(aveTPMDict[sampleKey][markerKey], 2)
+                qnTpm = round(qnOutputDict[sampleKey][markerKey], 2)
+                print(markerKey, s, sampleKey, rnaSeqSetKey, aveTpm, qnTpm)
 
-        #    rnaSeqSetKey = infoBySample[s][0]['_rnaseqset_key']
-        #    aveTpm = aveTPMDict[sampleKey][markerKey]
-        #    qnTpm = round(qnOutputDict[sampleKey][markerKey], 2)
+                # per marker, per rnaSeqSetKey (bioreplicate)
+                #print(expID, ensemblId, markerKey, rnaSeqSetKey, sampleKey, aveTpm, qnTpm)
+                if markerKey not in fpSeqValues:
+                    fpSeqValues[markerKey] = {}
+                if rnaSeqSetKey not in fpSeqValues[markerKey]:
+                    fpSeqValues[markerKey][rnaSeqSetKey] = []
+                fpSeqValues[markerKey][rnaSeqSetKey].append([sampleKey, aveTpm, qnTpm])
 
-        #    # per marker, per rnaSeqSetKey (bioreplicate)
-        #    #print(expID, ensemblId, markerKey, rnaSeqSetKey, sampleKey, aveTpm, qnTpm)
-        #    if markerKey not in fpSeqValues:
-        #        fpSeqValues[markerKey] = {}
-        #    if rnaSeqSetKey not in fpSeqValues[markerKey]:
-        #        fpSeqValues[markerKey][rnaSeqSetKey] = []
-        #    fpSeqValues[markerKey][rnaSeqSetKey].append([sampleKey, aveTpm, qnTpm])
+        print('\ngenerating fpSeq, fpCombined')
+        for marker in fpSeqValues:
+           for rnaseqset in fpSeqValues[marker]:
+               #print(fpSeqValues[marker][rnaseqset])
+               numberofbiologicalreplicants = len(fpSeqValues[marker][rnaseqset])
+               qnList = []
+               for biorep in fpSeqValues[marker][rnaseqset]:
+                   qnList.append(biorep[2])
+               aveQnTpm = calcAve(qnList, 2, True)
+               levelKey = calcLevel(aveQnTpm)
+               #print(numberofbiologicalreplicants, aveQnTpm, levelKey)
 
-        #print('\ngenerating fpSeq, fpCombined')
-        #for marker in fpSeqValues:
-        #   for rnaseqset in fpSeqValues[marker]:
-        #       #print(fpSeqValues[marker][rnaseqset])
-        #       numberofbiologicalreplicants = len(fpSeqValues[marker][rnaseqset])
-        #       qnList = []
-        #       for biorep in fpSeqValues[marker][rnaseqset]:
-        #           qnList.append(biorep[2])
-        #       aveQnTpm = calcAve(qnList, 2, True)
-        #       levelKey = calcLevel(aveQnTpm)
-        #       #print(numberofbiologicalreplicants, aveQnTpm, levelKey)
-#
-#               for biorep in fpSeqValues[marker][rnaseqset]:
-#                   sampleKey = biorep[0]
-#                   aveTpm = biorep[1]
-#                   qnTpm = biorep[2]
-#                   fpSeq.write('%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\n' % (\
-#                        seqKey, sampleKey, combinedKey, marker, aveTpm, qnTpm, \
-#                        createdByKey, createdByKey, loaddate, loaddate))
-#                   seqKey += 1
-#        
-#               fpCombined.write('%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\n' % (\
-#                        combinedKey, rnaseqset, marker, levelKey, \
-#                        numberofbiologicalreplicants, aveQnTpm, \
-#                        createdByKey, createdByKey, loaddate, loaddate))
-#               combinedKey += 1
-#        
-        fpRawCounts.close()
+               for biorep in fpSeqValues[marker][rnaseqset]:
+                   sampleKey = biorep[0]
+                   aveTpm = biorep[1]
+                   qnTpm = biorep[2]
+                   fpSeq.write('%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\n' % (\
+                        seqKey, sampleKey, combinedKey, marker, aveTpm, qnTpm, \
+                        createdByKey, createdByKey, loaddate, loaddate))
+                   seqKey += 1
+        
+               fpCombined.write('%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\n' % (\
+                        combinedKey, rnaseqset, marker, levelKey, \
+                        numberofbiologicalreplicants, aveQnTpm, \
+                        createdByKey, createdByKey, loaddate, loaddate))
+               combinedKey += 1
 
     fpCombined.close()
     fpSeq.close()
@@ -751,10 +753,10 @@ def execCombinedBCP():
 #
 
 init()
-#initRNASet()
-#processRNASet()
-#execSetBCP()
+initRNASet()
+processRNASet()
+execSetBCP()
 initCombined()
 processCombined()
-#execCombinedBCP()
+execCombinedBCP()
 
