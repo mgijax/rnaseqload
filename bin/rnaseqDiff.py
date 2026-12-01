@@ -276,18 +276,11 @@ def calcLevel(avgQnTpm):
 # calculates the average of numList
 # returns the calculated average
 # 
-def calcAve(numList, precision, aveQN=False):
+def calcAve(numList, precision):
     tSum = sum(numList)
     tLen =  max(len(numList), 1)
     ave = tSum / tLen
     fAve = float(ave)
-
-    if aveQN == True:
-    	if fAve < 1:
-    		precision = 2
-    	else:
-    		precision = 1
-
     return round(fAve, precision)
 
 # end calcAve
@@ -663,7 +656,9 @@ def processCombined():
                qnList = []
                for biorep in fpSeqValues[marker][rnaseqset]:
                    qnList.append(biorep[2])
-               aveQnTpm = calcAve(qnList, 2, True)
+               aveQnTpm = calcAve(qnList, 2)
+               if aveQnTpm >= 1:
+                   aveQnTpm = int(round(aveQnTpm, 0) # if >1 round then truncate decimal
                levelKey = calcLevel(aveQnTpm)
                #print(numberofbiologicalreplicants, aveQnTpm, levelKey)
 
