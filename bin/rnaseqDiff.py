@@ -658,7 +658,7 @@ def processCombined():
                    qnList.append(biorep[2])
                aveQnTpm = calcAve(qnList, 2)
                if aveQnTpm >= 1:
-                   aveQnTpm = int(round(aveQnTpm, 0) # if >1 round then truncate decimal
+                   aveQnTpm = int(round(aveQnTpm, 0)) # if >1 round then truncate decimal
                levelKey = calcLevel(aveQnTpm)
                #print(numberofbiologicalreplicants, aveQnTpm, levelKey)
 

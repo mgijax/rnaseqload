@@ -13,7 +13,8 @@
 # MGI_SetMember
 # GXD_HTSample_RNASeqSet
 # GXD_HTSample_RNASeqSetMember
-# GXD_HTSample_RNASeqSetCombined
+# GXD_HTSample_RNASeq
+# GXD_HTSample_RNASeqCombined
 #
 
 if [ "${MGICONFIG}" = "" ]
@@ -52,9 +53,13 @@ ${RNASEQLOAD}/bin/rnaseqDiffDelete.sh >> ${DIFFLOG} 2>&1
 
 date >> ${DIFFLOG} 2>&1
 echo "Step 6: run differential: RNASeqSet, RNASeq_SetMember, RNASeqCombined" >> ${DIFFLOG} 2>&1
+${MGD_DBSCHEMADIR}/index/GXD_HTSample_RNASeq_drop.object >> ${DIFFLOG} 2>&1
+${MGD_DBSCHEMADIR}/key/GXD_HTSample_RNASeq_drop.object >> ${DIFFLOG} 2>&1
 ${MGD_DBSCHEMADIR}/index/GXD_HTSample_RNASeqCombined_drop.object >> ${DIFFLOG} 2>&1
 ${MGD_DBSCHEMADIR}/key/GXD_HTSample_RNASeqCombined_drop.object >> ${DIFFLOG} 2>&1
 ${PYTHON} ${RNASEQLOAD}/bin/rnaseqDiff.py >> ${DIFFLOG} 2>&1
+${MGD_DBSCHEMADIR}/key/GXD_HTSample_RNASeq_create.object >> ${DIFFLOG} 2>&1
+${MGD_DBSCHEMADIR}/index/GXD_HTSample_RNASeq_create.object >> ${DIFFLOG} 2>&1
 ${MGD_DBSCHEMADIR}/key/GXD_HTSample_RNASeqCombined_create.object >> ${DIFFLOG} 2>&1
 ${MGD_DBSCHEMADIR}/index/GXD_HTSample_RNASeqCombined_create.object >> ${DIFFLOG} 2>&1
 
