@@ -1,3 +1,4 @@
+TAG: rnaseqload-6-0-29-6
 TAG: rnaseqload-6-0-29-5
 DATE: 12/01/2026
 STAFF: lec
@@ -13,6 +14,10 @@ sprt-414/Baseline RNA-Seq Load: experiments that require removal of genes (rows)
         modified:   preprocessBaseline.py
         modified:   rnaseqBaseline.py
         modified:   run_downloadBaselineFiles.sh
+
+remember to :
+1. copy /data/loads/mgi/rnaseqload/setload/baselinesetload.txt to Production
+2. rerun: https://www.informatics.jax.org/downloads/reports/gxdrnaseq/
 
 TAG: rnaseqload-6-0-29-4
 TAG: rnaseqload-6-0-29-3
