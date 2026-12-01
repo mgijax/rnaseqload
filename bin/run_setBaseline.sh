@@ -17,11 +17,11 @@ setenv LOG $0.log
 rm -rf $LOG
 touch $LOG
 
-setenv LASTRUN_FILE ${SETDATADIR}/lastrun.baseline
-if ( -e ${LASTRUN_FILE} ) then
-        echo "${LASTRUN_FILE} exists - skipping run_setBaseline.sh" | tee -a ${LOG}
-        exit 0
-endif
+#setenv LASTRUN_FILE ${SETDATADIR}/lastrun.baseline
+#if ( -e ${LASTRUN_FILE} ) then
+#        echo "${LASTRUN_FILE} exists - skipping run_setBaseline.sh" | tee -a ${LOG}
+#        exit 0
+#endif
 
 date | tee -a ${LOG}
 
@@ -40,6 +40,6 @@ and a.preferred = 1
 ;
 EOSQL
 
-touch ${LASTRUN_FILE}
+#touch ${LASTRUN_FILE}
 
 date | tee -a ${LOG}
