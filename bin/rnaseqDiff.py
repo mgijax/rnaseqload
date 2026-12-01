@@ -502,9 +502,9 @@ def processCombined():
     #
     # for each expID
     #
-    #results = db.sql(''' select expID from experiments ''', 'auto')
+    results = db.sql(''' select expID from experiments ''', 'auto')
     #results = db.sql(''' select expID from experiments where expID = 'E-GEOD-21860' ''', 'auto')
-    results = db.sql(''' select expID from experiments where expID = 'E-MTAB-6547' ''', 'auto')
+    #results = db.sql(''' select expID from experiments where expID = 'E-MTAB-6547' ''', 'auto')
     #results = db.sql(''' select expID from experiments where expID = 'E-GEOD-72491' ''', 'auto')
     #results = db.sql(''' select expID from experiments where expID in('E-MTAB-698','E-MTAB-6547') ''', 'auto')
     for r in results:
@@ -645,7 +645,7 @@ def processCombined():
                 rnaSeqSetKey = infoBySample[s][0]['_rnaseqset_key']
                 aveTpm = round(aveTPMDict[sampleKey][markerKey], 2)
                 qnTpm = round(qnOutputDict[sampleKey][markerKey], 2)
-                print(markerKey, s, sampleKey, rnaSeqSetKey, aveTpm, qnTpm)
+                #print(markerKey, s, sampleKey, rnaSeqSetKey, aveTpm, qnTpm)
 
                 # per marker, per rnaSeqSetKey (bioreplicate)
                 #print(expID, ensemblId, markerKey, rnaSeqSetKey, sampleKey, aveTpm, qnTpm)
