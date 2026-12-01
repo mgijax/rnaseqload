@@ -272,14 +272,15 @@ def ppAESSdrfFile(expID, objectKey):
         if sourceSample not in sampleInMGI:
             sourceSample = str.strip(tokens[enaSampleIDX])
         if sourceSample not in sampleInMGI:
-            print('skipping: sample is not in MGI: %s, sourceSample = %s, enaSample = %s' % (expID, sourceSample, enaSample))
+            print('skipping: sdrf file Sample ID not in MGI: %s, sourceSample = %s, enaSample = %s' % (expID, sourceSample, enaSample))
             continue
 
         enaRun = str.strip(tokens[enaRunIDX])
 
         # enaRun must exist in raw config file
         if enaRun not in rawRunConfig:
-            print('skipping: enaRun not found in rawRunConfig: %s, %s' % (expID, enaRun))
+            #print('skipping: enaRun not found in rawRunConfig: %s, %s' % (expID, enaRun))
+            print('skipping: sdrf file Run IDs not in the EA configuration file: %s, %s' % (expID, enaRun))
             continue
 
         # skip duplicate enaRun
