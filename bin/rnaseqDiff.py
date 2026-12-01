@@ -363,7 +363,7 @@ def calcTPMAveSD(expID, ensemblTPM):
         # report it and remove all genes for that sample from the aveTPMDict
         if aveAveSdAllGenes > stdDevCutoff:
             del aveTPMDict[int(sampleKey)]
-            print('calcTPMAveSD: deleted from aveTPMDict: ', key, str(aveAveSdAllGenes), str(stdDevCutoff))
+            print('skipping: calcTPMAveSD: deleted from aveTPMDict: ', key, str(aveAveSdAllGenes), str(stdDevCutoff))
 
     #print(aveTPMDict)
     return aveTPMDict
