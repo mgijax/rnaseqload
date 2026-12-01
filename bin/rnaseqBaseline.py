@@ -63,7 +63,7 @@ fpCombined = None
 fpErrorEnsembl = None
 fpErrorMarker = None
 fpErrorResolved = None
-fpErrorUnResolved = None
+fpErrorUnresolved = None
 fpErrorSamples = None
 
 provider = 'Expression Atlas'

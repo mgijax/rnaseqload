@@ -61,9 +61,6 @@ fpCombined = None
 fpSeq = None
 fpErrorEnsembl = None
 fpErrorMarker = None
-fpErrorResolved = None
-fpErrorUnResolved = None
-fpErrorSamples = None
 
 provider = 'Expression Atlas'
 
@@ -200,24 +197,11 @@ def init():
 # initialize Set
 #
 def initRNASet():
-    global fpSet, fpMember, fpErrorResolved, fpErrorUnresolved, fpErrorSamples
+    global fpSet, fpMember
     global setKey, memberKey
 
     fpSet = open('%s/%s' % (outputDir, setBcp), 'w')
     fpMember = open('%s/%s' % (outputDir, memberBcp), 'w')
-
-    # errors that are not in the diagnostic report
-    fpErrorResolved = open('%s/mismatchResolvedDifferential.error' % (logDir), 'w')
-    fpErrorResolved.write('sample sex pooled\n')
-    fpErrorResolved.write('experiment\tEA group\n')
-    fpErrorUnresolved = open('%s/mismatchUnresolvedDifferential.error' % (logDir), 'w')
-    fpErrorUnresolved.write('experiment\tEA group|sample\n')
-    fpErrorSamples = open('%s/samplesDifferential.error' % (logDir), 'w')
-    fpErrorSamples.write('missing samples differential\n')
-    fpErrorSamples.write('col 1: experiment\n')
-    fpErrorSamples.write('col 2: # of samples included in expression atlas grouping\n')
-    fpErrorSamples.write('col 3: # of relevant samples in HT index\n')
-    fpErrorSamples.write('col 4: sample mismatch\n\n')
 
     results = db.sql('''select nextval('gxd_htsample_rnaseqset_seq') as maxKey ''', 'auto')
     setKey = results[0]['maxKey']
@@ -377,7 +361,7 @@ def calcTPMAveSD(expID, ensemblTPM):
 #	if the GXD HT Sample does not exist in the pre-processed sdrf.txt file, then skip it
 #
 def processRNASet():
-    global fpSet, fpMember, fpErrorResolved, fpErrorUnresolved, fpErrorSamples
+    global fpSet, fpMember
     global setKey, memberKey
 
     db.sql('''
