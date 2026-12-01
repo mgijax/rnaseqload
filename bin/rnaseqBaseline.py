@@ -240,9 +240,9 @@ def initCombined():
 
     fpCombined = open('%s/%s' % (outputDir, combinedBcp), 'w')
     fpErrorEnsembl = open('%s/ensemblBaseline.error' % (logDir), 'w')
-    fpErrorEnsembl.write('ensemblId associated with > 1 marker OR ensemblId not in MGI\n\n')
+    fpErrorEnsembl.write('ensemblID associated with > 1 marker OR ensemblID not in MGI\n\n')
     fpErrorMarker = open('%s/markerBaseline.error' % (logDir), 'w')
-    fpErrorMarker.write('markers associated with > 1 ensemblId\n\n')
+    fpErrorMarker.write('markers associated with > 1 ensemblID\n\n')
 
     results = db.sql('''select nextval('gxd_htsample_rnaseqcombined_seq') as maxKey ''', 'auto')
     combinedKey = results[0]['maxKey']
@@ -513,18 +513,18 @@ def processCombined():
         for line in fpTpms.readlines():
 
             tokens = str.split(line[:-1], TAB)
-            ensemblId = tokens[0]
+            ensemblID = tokens[0]
             markerKey = int(tokens[1])
             markerSymbol = tokens[2]
                 
-            # ensemblId has > 1 marker or ensemblId does not exist in MGI
-            if ensemblId in ensemblMarkers or markerKey == 0:
-                if ensemblId not in ensemblError:
-                    ensemblError[ensemblId] = []
-                    if ensemblId not in ensemblMarkers:
+            # ensemblID has > 1 marker or ensemblID does not exist in MGI
+            if ensemblID in ensemblMarkers or markerKey == 0:
+                if ensemblID not in ensemblError:
+                    ensemblError[ensemblID] = []
+                    if ensemblID not in ensemblMarkers:
                         continue
-                    for e in ensemblMarkers[ensemblId]:
-                        ensemblError[ensemblId].append(e['symbol'])
+                    for e in ensemblMarkers[ensemblID]:
+                        ensemblError[ensemblID].append(e['symbol'])
                 continue
 
             if markerKey in markerEnsembls:

@@ -34,6 +34,9 @@ echo "Downloading input files"
 rm -rf ${BASELINERAW_INPUTDIR}/*
 ${PYTHON} ${RNASEQLOAD}/bin/downloadBaselineFiles.py >> ${BASELINELOG_DOWNLOAD} 2>&1
 
+echo "Generate the tsvGenesExcluded list" 
+${RNASEQLOAD}/bin/excludedGenesBaseline.sh >> ${BASELINELOG_DOWNLOAD} 2>&1
+
 touch ${LASTRUN_FILE}
 
 date | tee -a ${BASELINELOG_DOWNLOAD}

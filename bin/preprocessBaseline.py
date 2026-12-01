@@ -45,6 +45,10 @@ rawRunList = []
 # run -> sample
 runToSampleDict = {}
 
+# excluded genes
+tsvGenesExcluded = os.getenv('DIFFRAW_INPUTDIR') + '/tsvGenesExcluded'
+excludedGenes = []
+
 #
 # loads a lookup of samples in the db for the given experiment
 #
@@ -68,6 +72,33 @@ def loadSamples(expID):
     return 0
 
 # end loadSamples()
+
+#
+# input  : DIFF_RAWCOUNTS_LOCAL_FILE_TEMPLATE
+#
+# genes that do not appear in all raw-counts.txt files
+# all genes must appear in all raw-counts.txt files
+#
+# input:
+#   ensembl ID
+#
+def loadExcludedGenes():
+    global excludedGenes
+
+    print('in loadExcludedGenes()')
+
+    #  read the tsvGenesExcluded
+    print('tsvGenesExcluded: %s' % tsvGenesExcluded)
+
+    # iterate thru the fpTsvGenesExcluded input file
+    with open(tsvGenesExcluded, "r") as file:
+        excludedGenes = file.read().strip().split()
+
+    #print('excludedGenes: ', str(len(excludedGenes)))
+
+    return 0
+
+# end loadExcludedGenes()
 
 #
 # input  : BASELINE_TPMS_LOCAL_FILE_TEMPLATE
@@ -111,6 +142,11 @@ def ppEAETpmsFile(expID):
 
         tokens = str.split(line, '\t')
         ensemblID = str.strip(tokens[0])
+
+        # if ensemblID is in excludedGenes, then skip
+        if ensemblID in excludedGenes:
+            #print('skipping: ensemblid is in the exclude set: %s, %s' % (expID, ensemblID))
+            continue
 
         # if ensemblID is not in MGI, then set markerKey = 0
         # will handle this later during TPMS processing
@@ -374,6 +410,9 @@ def process():
         if rc != 0:
             print('processing EAE group file returned rc %s, skipping file for %s' % (rc, expID))
             continue
+
+    # set the excludedGenes list
+    loadExcludedGenes()
 
     return 0
 
