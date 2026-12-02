@@ -2,12 +2,11 @@
 #
 # Purpose: Wrapper for Diff RNASeq load
 #
-# Step 1: process withdrawn markers
-# Step 2: delete existing Diff RNASeqSet data
-# Step 3: run differential MGI_Set, MGI_SetMember
-# Step 4: run differential download (raw_input_differential)
-# Step 5: run differential pre processing (input_differential)
-# Step 6: run differential: RNASeqSet, RNASeq_SetMember, RNASeqCombined
+# Step 1: delete existing Diff RNASeqSet data
+# Step 2: run differential MGI_Set, MGI_SetMember
+# Step 3: run differential download (raw_input_differential)
+# Step 4: run differential pre processing (input_differential)
+# Step 5: run differential: RNASeqSet, RNASeq_SetMember, RNASeqCombined
 #
 # MGI_Set = Diff RNASeq Experiments
 # MGI_SetMember

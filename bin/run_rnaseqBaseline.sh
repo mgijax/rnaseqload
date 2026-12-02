@@ -3,10 +3,10 @@
 # Purpose: Wrapper for Baseline RNASeq load
 #
 # process withdrawn markers : run from loadadmin/prod/sundaytasks2.csh
-# Step 1: run baseline MGI_Set, MGI_SetMember
-# Step 2: run baseline download (raw_input_baseline)
-# Step 3: run baseline pre processing (input_baseline)
-# Step 4: delete existing Baseline RNASeqSet data
+# Step 1: delete existing Baseline RNASeqSet data
+# Step 2: run baseline MGI_Set, MGI_SetMember
+# Step 3: run baseline download (raw_input_baseline)
+# Step 4: run baseline pre processing (input_baseline)
 # Step 5: run baseline: RNASeqSet, RNASeq_SetMember, RNASeqCombined
 #
 # MGI_Set = Baseline RNASeq Experiments

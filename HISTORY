@@ -18,7 +18,12 @@ sprt-414/Baseline RNA-Seq Load: experiments that require removal of genes (rows)
 
 remember to :
 1. copy /data/loads/mgi/rnaseqload/setload/baselinesetload.txt to Production
-2. rerun: https://www.informatics.jax.org/downloads/reports/gxdrnaseq/
+2. tar up /data/loads/mgi/rnaseqload/raw_input_baseline & install on Production
+3. tar up /data/loads/mgi/rnaseqload/raw_input_differential & install on Production
+4. comment out calls to
+	run_downloadBaselineFiles.sh
+	run_downloadDiffFiles.sh
+5. rerun: https://www.informatics.jax.org/downloads/reports/gxdrnaseq/
 
 TAG: rnaseqload-6-0-29-4
 TAG: rnaseqload-6-0-29-3
