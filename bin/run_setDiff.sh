@@ -17,7 +17,7 @@ setenv LOG $0.log
 rm -rf $LOG
 touch $LOG
 
-#setenv LASTRUN_FILE ${SETDATADIR}/lastrun.diff
+setenv LASTRUN_FILE ${SETDATADIR}/lastrun.diff
 #if ( -e ${LASTRUN_FILE} ) then
 #        echo "${LASTRUN_FILE} exists - skipping load" | tee -a ${LOG}
 #        exit 0
@@ -41,4 +41,4 @@ EOSQL
 #
 # Touch the "lastrun" file to note when the load was run.
 #
-#touch ${LASTRUN_FILE}
+touch ${LASTRUN_FILE}

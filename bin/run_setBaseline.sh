@@ -17,7 +17,7 @@ setenv LOG $0.log
 rm -rf $LOG
 touch $LOG
 
-#setenv LASTRUN_FILE ${SETDATADIR}/lastrun.baseline
+setenv LASTRUN_FILE ${SETDATADIR}/lastrun.baseline
 #if ( -e ${LASTRUN_FILE} ) then
 #        echo "${LASTRUN_FILE} exists - skipping run_setBaseline.sh" | tee -a ${LOG}
 #        exit 0

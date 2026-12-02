@@ -25,7 +25,8 @@ remember to:
 	run_downloadBaselineFiles.sh
 	run_downloadDiffFiles.sh
 5. run:
-	rm -rf /data/loads/mgi/rnaseqload/lastrun*
+	rm -rf /data/loads/mgi/rnaseqload/setload/lastrun.baseline
+	rm -rf /data/loads/mgi/rnaseqload/setload/lastrun.differential
 	run_rnaseqBaseline.sh
 	run_rnaseqDiff.sh
 	processWithdrawnMarkers.sh
