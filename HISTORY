@@ -17,23 +17,7 @@ sprt-414/Baseline RNA-Seq Load: experiments that require removal of genes (rows)
         modified:   rnaseqBaseline.py
         modified:   run_downloadBaselineFiles.sh
 
-remember to:
-1. update mgi_set set name = 'Differential RNASeq Load Experiments' where _set_key = 1057;
-2. copy /data/loads/mgi/mgigff3/work/MGI.composite.lengths.tsv to Test & Production
-3. copy /data/loads/mgi/rnaseqload/setload/baselinesetload.txt to Production
-4. tar up /data/loads/mgi/rnaseqload/raw_input_baseline & install on Production
-5. tar up /data/loads/mgi/rnaseqload/raw_input_differential & install on Production
-6. comment out calls to
-	run_downloadBaselineFiles.sh
-	run_downloadDiffFiles.sh
-7. run:
-	rm -rf /data/loads/mgi/rnaseqload/setload/lastrun.baseline
-	rm -rf /data/loads/mgi/rnaseqload/setload/lastrun.differential
-	run_rnaseqBaseline.sh
-	run_rnaseqDiff.sh
-	processWithdrawnMarkers.sh
-8. rerun: https://www.informatics.jax.org/downloads/reports/gxdrnaseq/
-Jenkins/Automated Processes/Run GXD RNA Seq Report
+see mgidbmigration/sprtf/rnaseqload.csh
 
 TAG: rnaseqload-6-0-29-4
 TAG: rnaseqload-6-0-29-3
