@@ -107,7 +107,6 @@ def init():
         and m._object_key = a._object_key
         and a._logicaldb_key = 189
         and a.preferred = 1
-        --and a._object_key = 15497
         ''', None)
 
     db.sql('''create index idx1 on experiments (_experiment_key)''', None)
