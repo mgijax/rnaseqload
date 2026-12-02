@@ -256,7 +256,7 @@ def ppAESSdrfFile(expID, objectKey):
         elif str.find(colName, 'ENA_RUN') != -1:
             enaRunIDX = idx
     if sourceSampleIDX == None and enaSampleIDX == None:
-        print('skipping: Experiments with no sample column in the sdrf file i.e. no 'Source Name' or 'ENA_SAMPLE' column: %s' % (expID))
+        print('skipping: Experiments with no sample column in the sdrf file i.e. no Source Name or ENA_SAMPLE column: %s' % (expID))
         return 1
     if enaRunIDX == None:
         print('skipping: Experiments with no run column in the sdrf file i.e. no ENA_RUN column: %s' % (expID))
