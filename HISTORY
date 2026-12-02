@@ -1,3 +1,4 @@
+TAG: rnaseqload-6-0-29-?
 TAG: rnaseqload-6-0-29-7
 TAG: rnaseqload-6-0-29-6
 TAG: rnaseqload-6-0-29-5
@@ -16,7 +17,7 @@ sprt-414/Baseline RNA-Seq Load: experiments that require removal of genes (rows)
         modified:   rnaseqBaseline.py
         modified:   run_downloadBaselineFiles.sh
 
-remember to :
+remember to:
 1. copy /data/loads/mgi/rnaseqload/setload/baselinesetload.txt to Production
 2. tar up /data/loads/mgi/rnaseqload/raw_input_baseline & install on Production
 3. tar up /data/loads/mgi/rnaseqload/raw_input_differential & install on Production
@@ -24,6 +25,7 @@ remember to :
 	run_downloadBaselineFiles.sh
 	run_downloadDiffFiles.sh
 5. rerun: https://www.informatics.jax.org/downloads/reports/gxdrnaseq/
+Jenkins/Automated Processes/Run GXD RNA Seq Report
 
 TAG: rnaseqload-6-0-29-4
 TAG: rnaseqload-6-0-29-3
