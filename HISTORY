@@ -24,7 +24,12 @@ remember to:
 4. comment out calls to
 	run_downloadBaselineFiles.sh
 	run_downloadDiffFiles.sh
-5. rerun: https://www.informatics.jax.org/downloads/reports/gxdrnaseq/
+5. run:
+	rm -rf /data/loads/mgi/rnaseqload/lastrun*
+	run_rnaseqBaseline.sh
+	run_rnaseqDiff.sh
+	processWithdrawnMarkers.sh
+6. rerun: https://www.informatics.jax.org/downloads/reports/gxdrnaseq/
 Jenkins/Automated Processes/Run GXD RNA Seq Report
 
 TAG: rnaseqload-6-0-29-4

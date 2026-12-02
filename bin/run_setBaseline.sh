@@ -40,6 +40,6 @@ and a.preferred = 1
 ;
 EOSQL
 
-#touch ${LASTRUN_FILE}
+touch ${LASTRUN_FILE}
 
 date | tee -a ${LOG}
