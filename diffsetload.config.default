@@ -14,6 +14,6 @@ setenv SETOUTPUTDIR     ${LOADDIR}
 setenv SETDATADIR       ${LOADDIR}
 setenv SETINPUTFILE	${SETDATADIR}/diffsetload.txt
 setenv SETLOG		${SETDATADIR}/diffsetload.log
-setenv SETNAME		"RNASeq Load Experiments"
+setenv SETNAME		"Differential RNASeq Load Experiments"
 setenv SETTYPE		"GXD HT Experiment"  # MGI Type
 setenv CREATEDBY	"cms"

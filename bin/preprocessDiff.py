@@ -577,7 +577,7 @@ def process():
     results = db.sql('''
         select a.accid, a._object_key
         from MGI_Set s, MGI_SetMember m , ACC_Accession a
-        where s.name = 'RNASeq Load Experiments'
+        where s.name = 'Differential RNASeq Load Experiments'
         and s._set_key = m._set_key
         and s._mgitype_key = a._mgitype_key
         and m._object_key = a._object_key
