@@ -46,7 +46,7 @@ rawRunList = []
 runToSampleDict = {}
 
 # excluded genes
-tsvGenesExcluded = os.getenv('DIFFRAW_INPUTDIR') + '/tsvGenesExcluded'
+tsvGenesExcluded = os.getenv('BASELINERAW_INPUTDIR') + '/tsvGenesExcluded'
 excludedGenes = []
 
 #
@@ -74,7 +74,7 @@ def loadSamples(expID):
 # end loadSamples()
 
 #
-# input  : DIFF_RAWCOUNTS_LOCAL_FILE_TEMPLATE
+# input  : BASELINE_RAWCOUNTS_LOCAL_FILE_TEMPLATE
 #
 # genes that do not appear in all raw-counts.txt files
 # all genes must appear in all raw-counts.txt files
@@ -145,7 +145,7 @@ def ppEAETpmsFile(expID):
 
         # if ensemblID is in excludedGenes, then skip
         if ensemblID in excludedGenes:
-            #print('skipping: ensemblid is in the exclude set: %s, %s' % (expID, ensemblID))
+            print('skipping: ensemblid is in the exclude set: %s, %s' % (expID, ensemblID))
             continue
 
         # if ensemblID is not in MGI, then set markerKey = 0
@@ -358,6 +358,9 @@ def ppEAEGroupFile(expID):
 def process():
     global rawRunList, ensemblDict
 
+    # set the excludedGenes list
+    loadExcludedGenes()
+
     ensemblDict = {}
     results = db.sql('''
         select a.accid, a._object_key, m.symbol 
@@ -382,6 +385,7 @@ def process():
         and s._mgitype_key = a._mgitype_key
         and m._object_key = a._object_key
         and a._logicaldb_key = 189
+        and a.preferred = 1
         and a.preferred = 1
         ''', 'auto')
 
@@ -410,9 +414,6 @@ def process():
         if rc != 0:
             print('processing EAE group file returned rc %s, skipping file for %s' % (rc, expID))
             continue
-
-    # set the excludedGenes list
-    loadExcludedGenes()
 
     return 0
 
