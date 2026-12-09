@@ -171,7 +171,7 @@ select _createdby_key, count(*) from gxd_htsample_rnaseqcombined group by _creat
 --select old._rnaseqcombined_key, oldset._experiment_key, newset._rnaseqset_key
 --from GXD_HTSample_RNASeqCombined old, GXD_HTSample_RNASeqSet oldset,
 --        GXD_HTSample_RNASeqSet newset
---where old._CreatedBy_key = 1613
+--where old._createdBy_key = 1613
 --and old._rnaseqset_key = oldset._rnaseqset_key
 --and oldset._experiment_key = newset._experiment_key
 --and newset._createdby_key = 1673
