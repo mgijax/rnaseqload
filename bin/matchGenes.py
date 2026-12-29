@@ -19,10 +19,10 @@ class MatchGenes:
         self.merged_dir = merged_dir
         self.merged_file_name = merged_file_name
 
-    def prepareData2(self, gxd, mismatchRefs, tm, trueRefs):
+    def prepareData(self, gxd, mismatchRefs, tm, trueRefs):
         COPY_FILENAMES = ["average_TPM.csv", "metabimpute_rf_TPM.csv", "null_to_zero_TPM.csv", "saver_all_TPM.csv", "saver_imput_TPM.csv"]
 
-        toDir = os.path.join(self.mismatch_data_dir, self.getDirName2(gxd, tm))
+        toDir = os.path.join(self.mismatch_data_dir, self.getDirName(gxd, tm))
         os.makedirs(toDir, exist_ok=True)
 
         tissues = [gxd, tm]
@@ -44,34 +44,7 @@ class MatchGenes:
             fileName = f"{tmRef}_TPM.csv"
             self.copy(os.path.join(self.tpm_dir, tm, fileName), os.path.join(toDir, f'{tm}_{fileName}'))
 
-
-    def prepareData(self, gxd, mismatchRef, tm, trueRef):
-        fileNames = ["average_TPM.csv", "metabimpute_rf_TPM.csv", "null_to_zero_TPM.csv", "saver_all_TPM.csv", "saver_imput_TPM.csv"]
-
-        fromDir = os.path.join(self.tpm_dir, tm)
-        toDir = os.path.join(self.mismatch_data_dir, self.getDirName(gxd, mismatchRef, tm, trueRef))
-        os.makedirs(toDir, exist_ok=True)
-
-        tissues = [gxd, tm]
-        for tissue in tissues:
-            fromDir = os.path.join(self.tpm_dir, tissue)
-            for filename in os.listdir(fromDir):
-                if not filename in fileNames:
-                    continue
-                src = os.path.join(fromDir, filename)
-                dst = os.path.join(toDir, f'{tissue}_{filename}')
-                if os.path.isfile(src):
-                    self.copy(src, dst)
-
-        fileName = f"{mismatchRef}_TPM.csv"
-        self.copy(os.path.join(self.tpm_dir, gxd, fileName), os.path.join(toDir, fileName))
-        fileName = f"{trueRef}_TPM.csv"
-        self.copy(os.path.join(self.tpm_dir, tm, fileName), os.path.join(toDir, fileName))
-
-    def getDirName(self, gxd, mismatchRef, tm, trueRef):
-        return f"GXD_{gxd}_{mismatchRef}__TM_{tm}_{trueRef}"
-
-    def getDirName2(self, gxd, tm):
+    def getDirName(self, gxd, tm):
         return f"GXD_{gxd}__TM_{tm}"
 
     def copy(self, src, dst):
@@ -79,7 +52,7 @@ class MatchGenes:
         shutil.copy2(src, dst)
 
     def mergeFile(self, gxd, tm):
-        tissueDir = self.getDirName2(gxd, tm)
+        tissueDir = self.getDirName(gxd, tm)
         files = glob.glob(os.path.join(self.mismatch_data_dir, tissueDir, "*_TPM.csv"))
         dfs = []
 
@@ -144,7 +117,7 @@ class MatchGenes:
         return df
 
     def createMatchGeneTable(self, gxd, tm):
-        tableName = f'tm_temp_match_{self.getDirName2(gxd, tm).lower()}'
+        tableName = f'tm_temp_match_{self.getDirName(gxd, tm).lower()}'
         query = f'''
             CREATE TABLE IF NOT EXISTS {tableName}
             (
@@ -153,7 +126,7 @@ class MatchGenes:
         '''
         # db.sql(query, 'auto')
         # db.commit()
-        print(f"\\copy {tableName} FROM 'C:/Users/liangh/Desktop/Imput/match_genes_merged/{self.getDirName2(gxd, tm)}/matched_genes.csv' WITH (FORMAT csv,HEADER true);")
+        print(f"\\copy {tableName} FROM 'C:/Users/liangh/Desktop/Imput/match_genes_merged/{self.getDirName(gxd, tm)}/matched_genes.csv' WITH (FORMAT csv,HEADER true);")
 
 if __name__ == "__main__":  
     d = MatchGenes("/data/loads/liangh/rnaseqload/tpm_11_tissues", "/data/loads/liangh/rnaseqload/match_genes/",
